@@ -36,8 +36,8 @@ var:str:BadInput:that#is#not#a#valid#number;
  
 ## how to use
  
-for starters, you would need to have a `.pine` file in your project folder
- 
+for starters, download the repo and put a `.pine` file in your project folder
+
 e.g:
 ```go
 import (
