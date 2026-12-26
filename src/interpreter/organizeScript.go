@@ -3,17 +3,9 @@ package interpreter
 import (
 	"pine/src/actions"
 	"pine/src/syntax"
-	"regexp"
-	"strings"
 )
 
 func organize(script string) {
-	// remove all newline chars using regex
-	script = regexp.MustCompile(`\r?\n`).ReplaceAllString(script, " ")
-
-	// remove all spaces
-	script = strings.Replace(script, " ", "", -1)
-
 	// list of commands, strings that will later be processed
 	var commands []string
 
@@ -22,31 +14,49 @@ func organize(script string) {
 
 	// reading comment, when on, don't record/sort characters
 	readingComment := false
+	// reading quote, when on, dont change characters or anything
+	readingQuote := false
 
 	// loop to go over every character in script
-	for i := 0; i < len(script); i++ {
+	for _, letter := range script {
 		// get currently indexed character
-		char := string(script[i])
+		char := string(letter)
+
+		// if found beginning of quote and not in a comment and reading quote is false
+		if char == syntax.Keys["QUOTE"] && !readingComment && readingQuote == false {
+			readingQuote = true // enable reading quote
+			command += char
+			continue
+		} else if char == syntax.Keys["QUOTE"] && !readingComment && readingQuote == true { // if found end of quote and not in a comment and reading quote is false
+			readingQuote = false // disable reading quote
+			command += char
+			continue
+		}
+
+		// if reading a quote, just add the character
+		if readingQuote {
+			command += char
+			continue
+		}
 
 		// if found beginning of comment
 		if char == syntax.Keys["STARTCOMMENT"] {
 			readingComment = true // enable reading comment
+			continue
 		} else if char == syntax.Keys["ENDCOMMENT"] {
 			readingComment = false // disable reading comment
+			continue
 		}
 
-		// if reading comment is disabled here, the end character of the comment will still be recorded
-		// so also check if not reading end comment char
-
-		// if not reading a comment or end comment character
-		if !readingComment && char != syntax.Keys["ENDCOMMENT"] {
+		// if not reading a comment
+		if !readingComment {
 			// if hit ENDCOMMAND char
 			if char == syntax.Keys["ENDCOMMAND"] {
 				// append new object to list of strings, which is commands
 				commands = append(commands, command)
 				// reset command back to empty string
 				command = ""
-			} else {
+			} else if char != " " && char != "\n" && char != "\r" && char != "\t" { // if the character isnt a space, newline, or tab, then add it
 				// otherwise add character to command
 				command += char
 			}

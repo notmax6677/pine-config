@@ -6,9 +6,20 @@ import (
 )
 
 func main() {
-	interpreter.RunScript("./script.pine")
+	interpreter.RunScript("./example.pine")
 
-	objects := interpreter.ExportObjects()
+	year, found := interpreter.GetNumber("year")
+	fmt.Println(year, found)
 
-	fmt.Println(objects)
+	month, found := interpreter.GetNumber("month")
+	fmt.Println(month, found)
+
+	string1, found := interpreter.GetString("string1")
+	fmt.Println(string1, found)
+
+	string3, found := interpreter.GetString("string3")
+	fmt.Println(string3, found)
+
+	string4, found := interpreter.GetString("string4")
+	fmt.Println(string4, found)
 }

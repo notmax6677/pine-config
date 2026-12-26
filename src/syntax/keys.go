@@ -9,7 +9,7 @@ var Keys = map[string]string{
 	"STARTCOMMENT": "<", // beginning of a comment
 	"ENDCOMMENT":   ">", // end comment
 
-	"SPACECHAR": "#", // represents a space, if placed in string, will convert to a space
+	"QUOTE": "\"", // beginning and end of a string value
 
 	// possible commands/actions
 

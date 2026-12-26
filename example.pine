@@ -1,0 +1,11 @@
+< this is a comment >
+
+< this is pine-config, an open-source config script for Go >
+
+var:str:string1:"Hello there <friend>";
+
+var:str:string2:The year is;
+
+var:str:string3:"error: file <data.txt> not found; für dich #1";
+
+var:num:year:2022;

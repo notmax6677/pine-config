@@ -20,20 +20,37 @@ func RunActions(actions []string) {
 		// section where characters will be added to
 		var section string
 
-		// iterate through characters of action
-		for c := 0; c < len(actions[i]); c++ {
-			// create character
-			char := string(actions[i][c])
+		// reading a quote
+		var readingQuote = false
 
-			// if character is equivalent to the split key character
-			if char == syntax.Keys["COMMANDSPLIT"] {
-				// append what has been gathered of the actions
-				sections = append(sections, section)
-				// reset section variable back to empty string
-				section = ""
-			} else { // otherwise
-				// continue normally and add character to current section
-				section += char
+		// iterate through characters of action
+		for _, letter := range actions[i] {
+			// create character
+			char := string(letter)
+
+			// if you run into a quote symbol
+			if char == syntax.Keys["QUOTE"] && !readingQuote {
+				readingQuote = true
+				continue
+			} else if char == syntax.Keys["QUOTE"] && readingQuote {
+				readingQuote = false
+				continue
+			}
+
+			// if not currently reading a quote
+			if !readingQuote {
+				// if character is equivalent to the split key character
+				if char == syntax.Keys["COMMANDSPLIT"] {
+					// append what has been gathered of the actions
+					sections = append(sections, section)
+					// reset section variable back to empty string
+					section = ""
+				} else { // otherwise
+					// continue normally and add character to current section
+					section += char
+				}
+			} else {
+				section += char // just add the character
 			}
 		}
 

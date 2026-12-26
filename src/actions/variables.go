@@ -1,7 +1,5 @@
 package actions
 
-import "pine/src/syntax"
-
 // string variable
 type StringVariable struct {
 	Name string // name
@@ -29,19 +27,6 @@ func createNumber(name string, value float64) {
 
 // create string variable
 func createString(name string, value string) {
-	// modified version of value string that will undergo some changes
-	modValue := ""
-
-	// iterate thru value string
-	for i := 0; i < len(value); i++ {
-		// if character is equal to alias for space character
-		if string(value[i]) == syntax.Keys["SPACECHAR"] {
-			modValue += " " // add space
-		} else { // else
-			modValue += string(value[i]) // add normal character
-		}
-	}
-
 	// note: created variable's value is modified new value
-	Strings = append(Strings, StringVariable{Name: name, Value: modValue})
+	Strings = append(Strings, StringVariable{Name: name, Value: value})
 }
