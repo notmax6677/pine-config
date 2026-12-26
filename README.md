@@ -85,4 +85,37 @@ if you want all the values at once, `interpreter.ExportObjects()` gives you two 
 
 ### example
 
-there's an example in the repo that you can try by downloading it and running `go run
+there's an example in the repo that you can try by downloading it and running `go run .`
+
+- `example.pine` is the file that gets loaded
+- `main.go` reads some values from it, then adds a new number and a new string
+- `saved.pine` is what it saves at the end
+
+so if you compare the two `.pine` files, you'll see that `saved.pine` has everything from `example.pine`, plus `set_number_test` and `set_string_test`, but without the comments
+
+## syntax
+
+creating a variable is pretty simple;
+
+`var:type:name:value;`
+
+the type is either `str` for strings or `num` for numbers, and anything between `<` and `>` is a comment
+
+```
+< this is a comment >
+
+var:str:car:"mercedes benz";
+var:num:year:2022;
+```
+
+strings need to have quotes around them, and everything inside the quotes is kept exactly as it is, so you can use spaces, `:`, `;` and so on. the only thing you can't put inside a string is another `"`
+
+outside of quotes, all spaces and newlines get ignored, so you can lay out your file however you want
+
+all the symbols and keywords are in `src/syntax/keys.go`, and you can change them from your own code if you don't like them, just do it before you load any scripts:
+
+```go
+import "github.com/notmax6677/pine-config/src/syntax"
+
+syntax.Keys["CREATEVAR"] = "let" // now it's let:num:year:2022;
+```
