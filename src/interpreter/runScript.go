@@ -3,9 +3,10 @@ package interpreter
 import (
 	"fmt"
 	"io/ioutil"
-	"pine/src/error"
-	"pine/src/syntax"
 	"strings"
+
+	"github.com/notmax6677/pine-config/src/error"
+	"github.com/notmax6677/pine-config/src/syntax"
 )
 
 // run the given pine script

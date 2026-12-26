@@ -1,6 +1,6 @@
 package interpreter
 
-import "pine/src/actions"
+import "github.com/notmax6677/pine-config/src/actions"
 
 // list of objects
 type objectList struct {

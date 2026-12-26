@@ -3,8 +3,9 @@ package interpreter
 import (
 	"fmt"
 	"os"
-	"pine/src/actions"
-	"pine/src/syntax"
+
+	"github.com/notmax6677/pine-config/src/actions"
+	"github.com/notmax6677/pine-config/src/syntax"
 )
 
 func Save(path string) error {

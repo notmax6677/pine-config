@@ -2,9 +2,10 @@ package actions
 
 import (
 	"fmt"
-	"pine/src/error"
-	"pine/src/syntax"
 	"strconv"
+
+	"github.com/notmax6677/pine-config/src/error"
+	"github.com/notmax6677/pine-config/src/syntax"
 )
 
 // run given commands and actions

@@ -42,7 +42,7 @@ e.g:
 ```go
 import (
   "fmt"
-  "pine/src/interpreter" // import the interpreter
+  "github.com/notmax6677/pine-configinterpreter" // import the interpreter
 )
  
 func main() {

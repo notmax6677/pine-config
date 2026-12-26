@@ -1,6 +1,6 @@
 package interpreter
 
-import "pine/src/actions"
+import "github.com/notmax6677/pine-config/src/actions"
 
 // get the value of a number by its name, and the bool is false if it doesn't exist
 func GetNumber(name string) (float64, bool) {

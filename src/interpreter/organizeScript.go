@@ -1,9 +1,9 @@
 package interpreter
 
 import (
-	"pine/src/actions"
-	"pine/src/error"
-	"pine/src/syntax"
+	"github.com/notmax6677/pine-config/src/actions"
+	"github.com/notmax6677/pine-config/src/error"
+	"github.com/notmax6677/pine-config/src/syntax"
 )
 
 func organize(script string) {

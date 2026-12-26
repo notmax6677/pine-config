@@ -1,6 +1,6 @@
 package interpreter
 
-import "pine/src/actions"
+import "github.com/notmax6677/pine-config/src/actions"
 
 // set the value of a number by its name
 func SetNumber(name string, newValue float64) {

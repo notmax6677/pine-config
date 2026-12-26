@@ -2,7 +2,8 @@ package main
 
 import (
 	"fmt"
-	"pine/src/interpreter"
+
+	"github.com/notmax6677/pine-config/src/interpreter"
 )
 
 func main() {
