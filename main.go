@@ -22,4 +22,11 @@ func main() {
 
 	string4, found := interpreter.GetString("string4")
 	fmt.Println(string4, found)
+
+	interpreter.SetNumber("set_number_test", 1.23456)
+
+	interpreter.SetString("set_string_test", "The quick brown fox jumps over the lazy dog")
+
+	err := interpreter.Save("./saved.pine")
+	fmt.Println(err)
 }

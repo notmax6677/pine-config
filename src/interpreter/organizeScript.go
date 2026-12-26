@@ -2,6 +2,7 @@ package interpreter
 
 import (
 	"pine/src/actions"
+	"pine/src/error"
 	"pine/src/syntax"
 )
 
@@ -62,6 +63,11 @@ func organize(script string) {
 			}
 		}
 	}
+	// if there's something left over, it never got ended
+	if command != "" {
+		error.RunError("MissingEnd")
+	}
+
 	// run commands by passing them to the actions module and letting it handle it now
 	actions.RunActions(commands)
 }

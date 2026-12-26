@@ -23,6 +23,9 @@ func RunActions(actions []string) {
 		// reading a quote
 		var readingQuote = false
 
+		// if a string has quotes (necessary syntax)
+		var hasQuotes = false
+
 		// iterate through characters of action
 		for _, letter := range actions[i] {
 			// create character
@@ -31,6 +34,7 @@ func RunActions(actions []string) {
 			// if you run into a quote symbol
 			if char == syntax.Keys["QUOTE"] && !readingQuote {
 				readingQuote = true
+				hasQuotes = true
 				continue
 			} else if char == syntax.Keys["QUOTE"] && readingQuote {
 				readingQuote = false
@@ -57,6 +61,12 @@ func RunActions(actions []string) {
 		// append what has been gathered of the actions
 		sections = append(sections, section)
 
+		// if it's a string but it has no quotes, show an error and skip it
+		if len(sections) > 1 && sections[1] == syntax.Keys["STRINGTYPE"] && !hasQuotes {
+			error.RunError("MissingQuotes")
+			continue
+		}
+
 		// add sections of action to all organized actions
 		organizedActions = append(organizedActions, sections)
 	}
@@ -72,21 +82,25 @@ func RunActions(actions []string) {
 func executeAction(action []string) {
 	// switch through the first item of the action to see the type of the action
 	switch action[0] {
+	default:
+		error.RunError("UnknownCommand")
 	// create variable action
 	case syntax.Keys["CREATEVAR"]:
 		// if length of action is 4
-		if len(action) == 4 {
+		if len(action) == 4 && action[2] == "" {
+			error.RunError("MissingName")
+		} else if len(action) == 4 {
 			// if variable type is string
 			if action[1] == syntax.Keys["STRINGTYPE"] {
 				// call create string function and pass value
-				createString(action[2], action[3])
+				CreateString(action[2], action[3])
 			} else if action[1] == syntax.Keys["NUMTYPE"] { // if variable type is number
 				// attempt to convert value from string
 				convertedValue, err := strconv.ParseFloat(action[3], 64)
 
 				// if encountered no errors during conversion
 				if err == nil {
-					createNumber(action[2], convertedValue) // create number with created value
+					CreateNumber(action[2], convertedValue) // create number with created value
 				} else { // if an error has been found
 					fmt.Println(err) // print the error
 				}

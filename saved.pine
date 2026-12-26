@@ -1,0 +1,6 @@
+var:num:year:2022;
+var:num:set_number_test:1.23456;
+var:str:string1:"Hello there <friend>";
+var:str:string2:"The year is";
+var:str:string3:"error: file <data.txt> not found; für dich #1";
+var:str:set_string_test:"The quick brown fox jumps over the lazy dog";

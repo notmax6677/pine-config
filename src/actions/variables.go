@@ -21,12 +21,11 @@ var Numbers []NumberVariable
 var Strings []StringVariable
 
 // create number variable
-func createNumber(name string, value float64) {
+func CreateNumber(name string, value float64) {
 	Numbers = append(Numbers, NumberVariable{Name: name, Value: value})
 }
 
 // create string variable
-func createString(name string, value string) {
-	// note: created variable's value is modified new value
+func CreateString(name string, value string) {
 	Strings = append(Strings, StringVariable{Name: name, Value: value})
 }
